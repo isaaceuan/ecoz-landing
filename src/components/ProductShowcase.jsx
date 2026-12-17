@@ -19,7 +19,7 @@ export default function ProductShowcase({ category, onCategoryChange }) {
   }, [category, query])
 
   return (
-    <section id="productos" className="py-20 sm:py-28">
+    <section id="productos" className="section-top pb-20 sm:pb-28">
       <div className="container-x">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">

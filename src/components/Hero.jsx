@@ -67,7 +67,7 @@ export default function Hero() {
         <div className="hero-shade pointer-events-none absolute inset-0 z-10" />
       </div>
 
-      <div className="container-x pointer-events-none relative z-10 flex min-h-[90svh] flex-col justify-center pt-28 pb-8 sm:pt-32 sm:pb-12 lg:pt-36">
+      <div className="container-x pointer-events-none relative z-10 flex min-h-[95svh] flex-col justify-center pt-28 pb-8 sm:pt-32 sm:pb-12 lg:pt-36">
         <div className="max-w-[52rem] animate-fade-up">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-sm font-normal text-slate-200">
             <span className="size-1.5 rounded-full bg-brand-300" />

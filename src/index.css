@@ -48,6 +48,7 @@
 }
 
 @layer utilities {
+  .section-top { @apply pt-10 sm:pt-14; }
   .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }

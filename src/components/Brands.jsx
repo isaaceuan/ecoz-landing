@@ -5,7 +5,7 @@ const ROWS = [BRANDS.slice(0, half), BRANDS.slice(half)]
 
 export default function Brands() {
   return (
-    <section id="marcas" className="relative overflow-hidden bg-gradient-to-b from-ink-900 to-ink-950 py-20 text-white sm:py-24">
+    <section id="marcas" className="section-top relative overflow-hidden bg-gradient-to-b from-ink-900 to-ink-950 pb-20 text-white sm:pb-24">
       <div className="container-x relative text-center">
         <p className="font-display text-base font-semibold text-brand-300">Portafolio</p>
         <h2 className="mx-auto mt-2 max-w-3xl text-section font-bold leading-[1.05] text-white">

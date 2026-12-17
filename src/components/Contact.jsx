@@ -31,7 +31,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contacto" className="relative isolate overflow-hidden bg-ink-900 py-20 text-white sm:py-28">
+    <section id="contacto" className="section-top relative isolate overflow-hidden bg-ink-900 pb-20 text-white sm:pb-28">
       <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
         <div>
           <p className="font-display text-base font-semibold text-brand-300">Contacto</p>

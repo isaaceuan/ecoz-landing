@@ -15,7 +15,7 @@ const VALUES = [
 
 export default function Process() {
   return (
-    <section id="proceso" className="py-20 sm:py-28">
+    <section id="proceso" className="section-top pb-20 sm:pb-28">
       <div className="container-x grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <div>
           <p className="font-display text-base font-semibold text-brand-600">Cómo cotizar</p>

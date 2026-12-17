@@ -5,14 +5,14 @@ const counts = PRODUCTS.reduce((acc, p) => ({ ...acc, [p.category]: (acc[p.categ
 
 export default function Categories({ onSelect }) {
   return (
-    <section id="categorias" className="bg-slate-50 py-20 sm:py-28">
+    <section id="categorias" className="section-top bg-slate-50 pb-20 sm:pb-28">
       <div className="container-x">
-        <div className="max-w-2xl">
+        <div className="mx-auto max-w-3xl text-center">
           <p className="font-display text-base font-semibold text-brand-600">Un solo proveedor</p>
           <h2 className="mt-2 text-section font-bold leading-[1.05]">
             Todo lo que su instalación necesita, de la acometida al sensor
           </h2>
-          <p className="mt-4 text-lg text-slate-600">
+          <p className="mt-4 text-lg text-balance text-slate-600">
             Integramos requerimientos de equipos, materiales y refacciones en una sola cotización.
           </p>
         </div>
