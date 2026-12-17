@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/*
+  Paleta ECOZ — azul eléctrico del logotipo sobre azul noche industrial.
+  ink: fondos oscuros · brand: azul de marca · volt: acento de seguridad (CTAs puntuales)
+*/
+@theme {
+  --font-display: "Barlow Semi Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink-950: #04101f;
+  --color-ink-900: #071a31;
+  --color-ink-800: #0b2545;
+  --color-ink-700: #12345e;
+
+  --color-brand-50: #eef6ff;
+  --color-brand-100: #d9ebff;
+  --color-brand-200: #b4d7ff;
+  --color-brand-300: #7fbcf7;
+  --color-brand-400: #4c9ff0;
+  --color-brand-500: #2b84e0;
+  --color-brand-600: #1a68c2;
+  --color-brand-700: #15539c;
+
+  --color-volt-400: #ffd23f;
+  --color-volt-500: #f5b800;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-fade-up: fade-up 0.7s ease-out both;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { @apply bg-white font-sans text-slate-700 antialiased; overflow-x: clip; }
+  h1, h2, h3 { @apply font-display text-balance text-ink-900; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand-400; }
+}
+
+@layer utilities {
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
