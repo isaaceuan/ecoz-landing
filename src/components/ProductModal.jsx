@@ -61,7 +61,7 @@ export default function ProductModal({ product, category, position, quoteHref, o
           </div>
 
           <p className="mt-4 font-semibold text-brand-600">{product.brand}</p>
-          <h3 id="product-title" className="mt-1 text-3xl font-bold leading-tight">{product.name}</h3>
+          <h3 id="product-title" className="mt-1 text-[1.6875rem] font-bold leading-tight">{product.name}</h3>
           <p className="mt-4 text-lg leading-relaxed text-slate-600">{product.desc}</p>
           {product.extra && <p className="mt-2 text-slate-600">{product.extra}</p>}
 
@@ -83,7 +83,7 @@ export default function ProductModal({ product, category, position, quoteHref, o
               <Icon name="whatsapp" className="text-xl" />
               Cotizar este producto
             </a>
-            <p className="mt-3 text-center text-xs text-slate-400">Imagen de referencia.</p>
+            <p className="mt-3 text-center text-xs text-slate-600">Imagen de referencia.</p>
           </div>
         </div>
       </div>

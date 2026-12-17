@@ -24,7 +24,7 @@ export default function ProductShowcase({ category, onCategoryChange }) {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="font-display text-base font-semibold text-brand-600">Catálogo 2026</p>
-            <h2 className="mt-2 text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.05]">Productos destacados</h2>
+            <h2 className="mt-2 text-section font-bold leading-[1.05]">Productos destacados</h2>
             <p className="mt-4 text-lg text-slate-600">
               Una muestra de las familias que suministramos. Toque cualquier producto para ver detalles y cotizarlo.
             </p>
@@ -39,7 +39,7 @@ export default function ProductShowcase({ category, onCategoryChange }) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Buscar marca o producto"
-                className="h-11 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-3 text-base outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:ring-4 focus:ring-brand-100 sm:w-64"
+                className="h-11 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-3 text-base outline-none transition placeholder:text-slate-500 focus:border-brand-400 focus:ring-4 focus:ring-brand-100 sm:w-64"
               />
             </label>
             <div className="flex rounded-lg border border-slate-200 p-1" role="group" aria-label="Vista">
@@ -95,7 +95,7 @@ export default function ProductShowcase({ category, onCategoryChange }) {
         {items.length === 0 ? (
           <div className="container-x">
             <div className="rounded-2xl border border-dashed border-slate-300 p-12 text-center">
-              <p className="font-display text-xl font-semibold text-ink-900">Sin resultados para “{query}”</p>
+              <p className="font-display text-lg font-semibold text-ink-900">Sin resultados para “{query}”</p>
               <p className="mt-2 text-slate-600">Es probable que también lo manejemos. Pregúntenos por WhatsApp.</p>
               <a
                 href={waLink(`Hola ECOZ, ¿manejan ${query}?`)}
@@ -197,7 +197,7 @@ function Carousel({ items, onOpen }) {
             style={{ width: `${Math.max(8, progress * 100)}%` }}
           />
         </div>
-        <span className="text-sm tabular-nums text-slate-500">{items.length} productos</span>
+        <span className="text-sm tabular-nums text-slate-600">{items.length} productos</span>
         <div className="flex gap-2">
           <ArrowButton dir="prev" disabled={edges.start} onClick={() => scrollByPage(-1)} />
           <ArrowButton dir="next" disabled={edges.end} onClick={() => scrollByPage(1)} />
@@ -239,7 +239,7 @@ function ProductCard({ product, onOpen, compact = false }) {
         </div>
         <div className={`flex flex-1 flex-col border-t border-slate-100 ${compact ? 'p-3.5 sm:p-5' : 'p-5'}`}>
           <p className="text-sm font-semibold text-brand-600">{product.brand}</p>
-          <h3 className={`mt-0.5 font-semibold leading-tight text-ink-900 ${compact ? 'text-base sm:text-lg' : 'text-xl'}`}>
+          <h3 className={`mt-0.5 font-semibold leading-tight text-ink-900 ${compact ? 'text-[15px] sm:text-base' : 'text-lg'}`}>
             {product.name}
           </h3>
           {!compact && <p className="mt-2 line-clamp-2 text-[15px] leading-relaxed text-slate-600">{product.desc}</p>}

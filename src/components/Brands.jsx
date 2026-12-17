@@ -8,7 +8,7 @@ export default function Brands() {
     <section id="marcas" className="relative overflow-hidden bg-gradient-to-b from-ink-900 to-ink-950 py-20 text-white sm:py-24">
       <div className="container-x relative text-center">
         <p className="font-display text-base font-semibold text-brand-300">Portafolio</p>
-        <h2 className="mx-auto mt-2 max-w-3xl text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.05] text-white">
+        <h2 className="mx-auto mt-2 max-w-3xl text-section font-bold leading-[1.05] text-white">
           Más de {BRANDS.length - 2} marcas para su proyecto eléctrico y de automatización
         </h2>
       </div>
@@ -24,7 +24,7 @@ export default function Brands() {
                 <li
                   key={`${b}-${i}`}
                   aria-hidden={i >= row.length}
-                  className="flex h-16 items-center whitespace-nowrap rounded-xl border border-white/10 bg-white/[0.04] px-7 font-display text-xl font-semibold tracking-wide text-slate-200 transition hover:border-brand-400/50 hover:text-white"
+                  className="flex h-16 items-center whitespace-nowrap rounded-xl border border-white/10 bg-white/[0.04] px-7 font-display text-lg font-semibold tracking-wide text-slate-200 transition hover:border-brand-400/50 hover:text-white"
                 >
                   {b}
                 </li>
@@ -34,7 +34,7 @@ export default function Brands() {
         ))}
       </div>
 
-      <p className="container-x relative mt-10 text-center text-xs text-slate-500">
+      <p className="container-x relative mt-10 text-center text-xs text-slate-400">
         Marcas y modelos sujetos a validación de suministro. Su inclusión no implica distribución autorizada.
         Las marcas pertenecen a sus titulares.
       </p>

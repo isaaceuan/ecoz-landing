@@ -4,7 +4,7 @@ import { CATEGORIES } from '../data/catalog'
 import { CONTACT, waLink } from '../lib/contact'
 
 const field =
-  'h-12 w-full rounded-lg border border-white/10 bg-white/5 px-4 text-base text-white outline-none transition placeholder:text-slate-500 focus:border-brand-400 focus:bg-white/[0.07] focus:ring-4 focus:ring-brand-500/20'
+  'h-12 w-full rounded-lg border border-white/10 bg-white/5 px-4 text-base text-white outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:bg-white/[0.07] focus:ring-4 focus:ring-brand-500/20'
 
 export default function Contact() {
   const [form, setForm] = useState({ nombre: '', empresa: '', categoria: '', mensaje: '' })
@@ -35,7 +35,7 @@ export default function Contact() {
       <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
         <div>
           <p className="font-display text-base font-semibold text-brand-300">Contacto</p>
-          <h2 className="mt-2 text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.05] text-white">
+          <h2 className="mt-2 text-section font-bold leading-[1.05] text-white">
             Conversemos sobre sus necesidades
           </h2>
           <p className="mt-4 max-w-md text-lg text-slate-300">
@@ -48,7 +48,7 @@ export default function Contact() {
                 <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-brand-500/15 text-brand-300">
                   <Icon name="phone-alt" className="text-xl" />
                 </span>
-                <a href={`tel:${ph.tel}`} className="flex-1 font-display text-xl font-semibold tabular-nums hover:text-brand-200">
+                <a href={`tel:${ph.tel}`} className="flex-1 font-display text-lg font-semibold tabular-nums hover:text-brand-200">
                   {ph.label}
                 </a>
                 <a
@@ -66,7 +66,7 @@ export default function Contact() {
               <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-brand-500/15 text-brand-300">
                 <Icon name="envelope" className="text-xl" />
               </span>
-              <a href={`mailto:${CONTACT.email}`} className="break-all text-lg font-medium hover:text-brand-200">
+              <a href={`mailto:${CONTACT.email}`} className="break-all text-lg font-normal hover:text-brand-200">
                 {CONTACT.email}
               </a>
             </li>
@@ -74,7 +74,7 @@ export default function Contact() {
               <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-brand-500/15 text-brand-300">
                 <Icon name="map-marker-alt" className="text-xl" />
               </span>
-              <span className="text-lg font-medium">{CONTACT.city} · Envíos a todo México</span>
+              <span className="text-lg font-normal">{CONTACT.city} · Envíos a todo México</span>
             </li>
           </ul>
         </div>
@@ -84,8 +84,8 @@ export default function Contact() {
           noValidate
           className="rounded-3xl border border-white/10 bg-ink-950/60 p-6 shadow-2xl shadow-black/30 backdrop-blur sm:p-9"
         >
-          <h3 className="text-2xl font-semibold text-white">Solicitar cotización</h3>
-          <p className="mt-1 text-sm text-slate-400">Su mensaje se abrirá en WhatsApp listo para enviar.</p>
+          <h3 className="text-xl font-semibold text-white">Solicitar cotización</h3>
+          <p className="mt-1 text-sm text-slate-300">Su mensaje se abrirá en WhatsApp listo para enviar.</p>
 
           <div className="mt-7 grid gap-4 sm:grid-cols-2">
             <Field label="Nombre" id="nombre">
@@ -115,7 +115,7 @@ export default function Contact() {
             </Field>
           </div>
 
-          {error && <p role="alert" className="mt-4 text-sm font-medium text-volt-400">{error}</p>}
+          {error && <p role="alert" className="mt-4 text-sm font-normal text-volt-400">{error}</p>}
 
           <button
             type="submit"
@@ -124,7 +124,7 @@ export default function Contact() {
             <Icon name="whatsapp" className="text-xl" />
             Enviar por WhatsApp
           </button>
-          <p className="mt-3 text-center text-xs text-slate-500">
+          <p className="mt-3 text-center text-xs text-slate-400">
             Disponibilidad, fabricación, normas y entrega conforme a cotización.
           </p>
         </form>
@@ -136,9 +136,9 @@ export default function Contact() {
 function Field({ label, id, optional, className = '', children }) {
   return (
     <div className={className}>
-      <label htmlFor={id} className="mb-1.5 flex items-baseline justify-between text-sm font-medium text-slate-300">
+      <label htmlFor={id} className="mb-1.5 flex items-baseline justify-between text-sm font-normal text-slate-300">
         {label}
-        {optional && <span className="text-xs font-normal text-slate-500">Opcional</span>}
+        {optional && <span className="text-xs text-slate-400">Opcional</span>}
       </label>
       {children}
     </div>

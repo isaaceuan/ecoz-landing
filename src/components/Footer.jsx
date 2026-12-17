@@ -4,7 +4,7 @@ import { CONTACT } from '../lib/contact'
 
 export default function Footer({ onSelect }) {
   return (
-    <footer className="bg-ink-950 text-slate-400">
+    <footer className="bg-ink-950 text-slate-300">
       <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr]">
         <div>
           <img src={logo} alt="ECOZ Industrial" width="150" height="53" className="h-12 w-auto" loading="lazy" />
@@ -35,9 +35,20 @@ export default function Footer({ onSelect }) {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-2 py-6 text-xs text-slate-500 sm:flex-row sm:justify-between">
+        <div className="container-x grid items-center gap-2 py-6 text-xs text-slate-400 sm:grid-cols-[1fr_auto_1fr] sm:gap-5">
           <p>© {new Date().getFullYear()} ECOZ Industrial. Todos los derechos reservados.</p>
-          <p>Imágenes de referencia. Las marcas pertenecen a sus titulares.</p>
+          <p>
+            Desarrollado por{' '}
+            <a
+              href="https://clirox.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-brand-300 transition-colors hover:text-white hover:underline"
+            >
+              Clirox
+            </a>
+          </p>
+          <p className="pr-16 sm:pr-14 sm:text-right min-[90rem]:pr-0">Imágenes de referencia. Las marcas pertenecen a sus titulares.</p>
         </div>
       </div>
     </footer>

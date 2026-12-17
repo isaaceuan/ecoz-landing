@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Icon from './Icon'
 import logo from '../assets/logo-ecoz.png'
 import { waLink } from '../lib/contact'
@@ -12,6 +12,7 @@ const NAV = [
 ]
 
 export default function Header() {
+  const menu = useRef(null)
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -23,16 +24,18 @@ export default function Header() {
   }, [])
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
-    const onKey = (e) => e.key === 'Escape' && setOpen(false)
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [open])
+    const desktop = window.matchMedia('(min-width: 64rem)')
+    const closeOnDesktop = () => {
+      if (desktop.matches) menu.current.close()
+    }
+    desktop.addEventListener('change', closeOnDesktop)
+    return () => desktop.removeEventListener('change', closeOnDesktop)
+  }, [])
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled || open ? 'border-b border-white/10 bg-ink-950/90 backdrop-blur-md' : 'bg-transparent'
+        scrolled ? 'border-b border-white/10 bg-ink-950/90 backdrop-blur-md' : 'bg-transparent'
       }`}
     >
       <div className="container-x flex h-[72px] items-center justify-between gap-6">
@@ -46,7 +49,7 @@ export default function Header() {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="rounded-md px-3.5 py-2 text-[15px] font-medium text-slate-300 transition hover:bg-white/5 hover:text-white"
+                  className="rounded-md px-3.5 py-2 text-[15px] font-semibold text-slate-300 transition hover:bg-white/5 hover:text-white"
                 >
                   {item.label}
                 </a>
@@ -67,29 +70,48 @@ export default function Header() {
           </a>
           <button
             type="button"
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => {
+              menu.current.showModal()
+              setOpen(true)
+            }}
             className="inline-flex size-11 items-center justify-center rounded-lg text-white hover:bg-white/10 lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
-            aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+            aria-label="Abrir menú"
           >
-            <Icon name={open ? 'times' : 'bars'} className="text-2xl" />
+            <Icon name="bars" className="text-2xl" />
           </button>
         </div>
       </div>
 
-      {/* Menú móvil */}
-      <div
+      <dialog
+        ref={menu}
         id="mobile-nav"
-        className={`overflow-hidden transition-[max-height] duration-300 lg:hidden ${open ? 'max-h-[100dvh]' : 'max-h-0'}`}
+        aria-label="Menú principal"
+        className="mobile-menu bg-ink-950 text-white"
+        onClose={() => setOpen(false)}
+        onClick={(event) => {
+          if (event.clientX < event.currentTarget.getBoundingClientRect().left) menu.current.close()
+        }}
       >
-        <nav aria-label="Móvil" className="container-x flex h-[calc(100dvh-72px)] flex-col gap-1 pb-8 pt-2">
+        <div className="flex h-[72px] items-center justify-between px-5">
+          <span className="font-display text-lg font-semibold">Menú</span>
+          <button
+            type="button"
+            aria-label="Cerrar menú"
+            onClick={() => menu.current.close()}
+            className="inline-flex size-11 items-center justify-center rounded-lg hover:bg-white/10"
+          >
+            <Icon name="times" className="text-2xl" />
+          </button>
+        </div>
+        <nav aria-label="Móvil" className="flex flex-col gap-1 px-5 pb-8 pt-2">
           {NAV.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              onClick={() => setOpen(false)}
-              className="border-b border-white/10 py-4 font-display text-2xl font-semibold text-white"
+              onClick={() => menu.current.close()}
+              className="border-b border-white/10 py-3 text-base font-semibold text-white"
             >
               {item.label}
             </a>
@@ -98,13 +120,13 @@ export default function Header() {
             href={waLink('Hola ECOZ, me gustaría solicitar una cotización.')}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-5 py-4 font-semibold text-white"
+            className="mt-6 inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 p-3 text-sm font-semibold text-white"
           >
-            <Icon name="whatsapp" className="text-xl" />
+            <Icon name="whatsapp" className="text-[18px]" />
             Cotizar por WhatsApp
           </a>
         </nav>
-      </div>
+      </dialog>
     </header>
   )
 }

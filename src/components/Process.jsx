@@ -19,7 +19,7 @@ export default function Process() {
       <div className="container-x grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <div>
           <p className="font-display text-base font-semibold text-brand-600">Cómo cotizar</p>
-          <h2 className="mt-2 text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.05]">
+          <h2 className="mt-2 text-section font-bold leading-[1.05]">
             De su lista de materiales a su almacén, en cuatro pasos
           </h2>
           <p className="mt-4 text-lg text-slate-600">
@@ -52,7 +52,7 @@ export default function Process() {
               <span className="relative inline-flex size-12 items-center justify-center rounded-xl bg-brand-600 text-white">
                 <Icon name={icon} className="text-2xl" />
               </span>
-              <h3 className="relative mt-6 text-xl font-semibold">{title}</h3>
+              <h3 className="relative mt-6 text-lg font-semibold">{title}</h3>
               <p className="relative mt-2 leading-relaxed text-slate-600">{text}</p>
             </li>
           ))}
