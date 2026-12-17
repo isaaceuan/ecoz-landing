@@ -1,16 +1,16 @@
-import { ClipboardList, SearchCheck, FileText, Truck, ShieldCheck, Headset, Factory } from 'lucide-react'
+import Icon from './Icon'
 
 const STEPS = [
-  { icon: ClipboardList, title: 'Envíe su requerimiento', text: 'Marca, número de parte, cantidad y fecha requerida. Para equipos especiales, incluya la ficha técnica.' },
-  { icon: SearchCheck, title: 'Validamos el suministro', text: 'Revisamos disponibilidad, compatibilidad y requisitos NOM, NMX, IEC, UL/ANSI o CFE de cada equipo.' },
-  { icon: FileText, title: 'Cotización formal', text: 'Precio, plazo de entrega, flete y condiciones por escrito, sin sorpresas.' },
-  { icon: Truck, title: 'Entrega en todo México', text: 'Enviamos desde Mérida a cualquier punto del país, conforme a cotización.' },
+  { icon: 'clipboard-list', title: 'Envíe su requerimiento', text: 'Marca, número de parte, cantidad y fecha requerida. Para equipos especiales, incluya la ficha técnica.' },
+  { icon: 'search', title: 'Validamos el suministro', text: 'Revisamos disponibilidad, compatibilidad y requisitos NOM, NMX, IEC, UL/ANSI o CFE de cada equipo.' },
+  { icon: 'file-alt', title: 'Cotización formal', text: 'Precio, plazo de entrega, flete y condiciones por escrito, sin sorpresas.' },
+  { icon: 'truck', title: 'Entrega en todo México', text: 'Enviamos desde Mérida a cualquier punto del país, conforme a cotización.' },
 ]
 
 const VALUES = [
-  { icon: Factory, title: 'Enfoque industrial', text: 'Atendemos plantas, integradores y áreas de mantenimiento.' },
-  { icon: Headset, title: 'Atención directa', text: 'Habla con quien cotiza, sin conmutadores ni intermediarios.' },
-  { icon: ShieldCheck, title: 'Selección cuidadosa', text: 'Le ayudamos a revisar las opciones de suministro antes de ordenar.' },
+  { icon: 'industry', title: 'Enfoque industrial', text: 'Atendemos plantas, integradores y áreas de mantenimiento.' },
+  { icon: 'headset', title: 'Atención directa', text: 'Habla con quien cotiza, sin conmutadores ni intermediarios.' },
+  { icon: 'shield-alt', title: 'Selección cuidadosa', text: 'Le ayudamos a revisar las opciones de suministro antes de ordenar.' },
 ]
 
 export default function Process() {
@@ -26,10 +26,10 @@ export default function Process() {
             Nos interesa formar parte de su red de proveedores industriales.
           </p>
           <ul className="mt-10 space-y-6">
-            {VALUES.map(({ icon: Icon, title, text }) => (
+            {VALUES.map(({ icon, title, text }) => (
               <li key={title} className="flex gap-4">
                 <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-ink-900 text-brand-300">
-                  <Icon className="size-5" aria-hidden />
+                  <Icon name={icon} className="text-xl" />
                 </span>
                 <div>
                   <p className="font-display text-lg font-semibold text-ink-900">{title}</p>
@@ -41,7 +41,7 @@ export default function Process() {
         </div>
 
         <ol className="relative grid gap-4 sm:grid-cols-2">
-          {STEPS.map(({ icon: Icon, title, text }, i) => (
+          {STEPS.map(({ icon, title, text }, i) => (
             <li
               key={title}
               className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-7 transition hover:border-brand-300 hover:shadow-md"
@@ -50,7 +50,7 @@ export default function Process() {
                 {i + 1}
               </span>
               <span className="relative inline-flex size-12 items-center justify-center rounded-xl bg-brand-600 text-white">
-                <Icon className="size-6" aria-hidden />
+                <Icon name={icon} className="text-2xl" />
               </span>
               <h3 className="relative mt-6 text-xl font-semibold">{title}</h3>
               <p className="relative mt-2 leading-relaxed text-slate-600">{text}</p>

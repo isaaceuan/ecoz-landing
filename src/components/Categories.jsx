@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+import Icon from './Icon'
 import { CATEGORIES, PRODUCTS } from '../data/catalog'
 
 const counts = PRODUCTS.reduce((acc, p) => ({ ...acc, [p.category]: (acc[p.category] ?? 0) + 1 }), {})
@@ -18,7 +18,7 @@ export default function Categories({ onSelect }) {
         </div>
 
         <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
-          {CATEGORIES.map(({ id, name, blurb, icon: Icon }) => (
+          {CATEGORIES.map(({ id, name, blurb, icon }) => (
             <li key={id}>
               <button
                 type="button"
@@ -27,9 +27,9 @@ export default function Categories({ onSelect }) {
               >
                 <span className="flex items-start justify-between">
                   <span className="inline-flex size-10 items-center justify-center rounded-xl bg-brand-50 sm:size-12 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white">
-                    <Icon className="size-6" aria-hidden />
+                    <Icon name={icon} className="text-2xl" />
                   </span>
-                  <ArrowUpRight className="size-5 text-slate-300 transition group-hover:text-brand-500" aria-hidden />
+                  <Icon name="external-link-alt" className="text-xl text-slate-300 transition group-hover:text-brand-500" />
                 </span>
                 <span className="mt-4 font-display text-[17px] font-semibold sm:mt-5 sm:text-xl leading-tight text-ink-900">{name}</span>
                 <span className="mt-2 hidden text-[15px] leading-relaxed text-slate-600 sm:block">{blurb}</span>

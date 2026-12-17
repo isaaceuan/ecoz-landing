@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Menu, X, MessageCircle } from 'lucide-react'
+import Icon from './Icon'
 import logo from '../assets/logo-ecoz.png'
 import { waLink } from '../lib/contact'
 
@@ -62,7 +62,7 @@ export default function Header() {
             rel="noopener noreferrer"
             className="hidden items-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700 sm:inline-flex"
           >
-            <MessageCircle className="size-4" aria-hidden />
+            <Icon name="whatsapp" className="text-base" />
             Cotizar ahora
           </a>
           <button
@@ -73,7 +73,7 @@ export default function Header() {
             aria-controls="mobile-nav"
             aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
           >
-            {open ? <X className="size-6" /> : <Menu className="size-6" />}
+            <Icon name={open ? 'times' : 'bars'} className="text-2xl" />
           </button>
         </div>
       </div>
@@ -100,7 +100,7 @@ export default function Header() {
             rel="noopener noreferrer"
             className="mt-6 inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-5 py-4 font-semibold text-white"
           >
-            <MessageCircle className="size-5" aria-hidden />
+            <Icon name="whatsapp" className="text-xl" />
             Cotizar por WhatsApp
           </a>
         </nav>

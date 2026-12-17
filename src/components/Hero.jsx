@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, MessageCircle, Truck, Layers, BadgeCheck } from 'lucide-react'
+import Icon from './Icon'
 import { waLink } from '../lib/contact'
 import { BRANDS, CATEGORIES, PRODUCTS } from '../data/catalog'
 import tablero from '../assets/hero/tablero.webp'
@@ -61,7 +61,7 @@ export default function Hero() {
               className="group inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-6 py-3.5 font-semibold text-white transition hover:bg-brand-700"
             >
               Ver productos
-              <ArrowRight className="size-5 transition group-hover:translate-x-1" aria-hidden />
+              <Icon name="arrow-right" className="text-xl transition group-hover:translate-x-1" />
             </a>
             <a
               href={waLink('Hola ECOZ, me gustaría solicitar una cotización.')}
@@ -69,20 +69,20 @@ export default function Hero() {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/25 px-6 py-3.5 font-semibold text-white transition hover:border-white/50 hover:bg-white/5"
             >
-              <MessageCircle className="size-5" aria-hidden />
+              <Icon name="whatsapp" className="text-xl" />
               Cotizar por WhatsApp
             </a>
           </div>
 
           <dl className="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-8">
             {[
-              { icon: BadgeCheck, value: `${BRANDS.length - 2}+`, label: 'Marcas' },
-              { icon: Layers, value: CATEGORIES.length, label: 'Categorías' },
-              { icon: Truck, value: 'MX', label: 'Envíos' },
-            ].map(({ icon: Icon, value, label }) => (
+              { icon: 'check-circle', value: `${BRANDS.length - 2}+`, label: 'Marcas' },
+              { icon: 'layer-group', value: CATEGORIES.length, label: 'Categorías' },
+              { icon: 'truck', value: 'MX', label: 'Envíos' },
+            ].map(({ icon, value, label }) => (
               <div key={label}>
                 <dt className="flex items-center gap-1.5 text-sm text-slate-400">
-                  <Icon className="size-4 text-slate-500" aria-hidden />
+                  <Icon name={icon} className="text-base text-slate-500" />
                   {label}
                 </dt>
                 <dd className="mt-1 font-display text-3xl font-bold text-white">{value}</dd>

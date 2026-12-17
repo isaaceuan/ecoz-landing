@@ -1,33 +1,30 @@
-import {
-  ShieldCheck, Cable, Route, Box, Zap, Lightbulb, Cpu, Cog, Radar, Wind, Plug,
-} from 'lucide-react'
 
 // Todas las imágenes de producto se cargan automáticamente desde /assets/products
 const images = import.meta.glob('../assets/products/*.webp', { eager: true, import: 'default' })
 const img = (key) => images[`../assets/products/${key}.webp`]
 
 export const CATEGORIES = [
-  { id: 'proteccion', name: 'Protección y distribución', short: 'Protección', icon: ShieldCheck,
+  { id: 'proteccion', name: 'Protección y distribución', short: 'Protección', icon: 'shield-alt',
     blurb: 'Interruptores de aire y caja moldeada, centros de carga y fusibles.' },
-  { id: 'automatizacion', name: 'Control y automatización', short: 'Automatización', icon: Cpu,
+  { id: 'automatizacion', name: 'Control y automatización', short: 'Automatización', icon: 'microchip',
     blurb: 'PLC, HMI, variadores, contactores y señalización.' },
-  { id: 'conductores', name: 'Cables y conductores', short: 'Cables', icon: Cable,
+  { id: 'conductores', name: 'Cables y conductores', short: 'Cables', icon: 'ethernet',
     blurb: 'THHN/THWN-2, XHHW-2, MC y multiconductores de 18 a 4/0 AWG.' },
-  { id: 'canalizacion', name: 'Canalización y charolas', short: 'Canalización', icon: Route,
+  { id: 'canalizacion', name: 'Canalización y charolas', short: 'Canalización', icon: 'route',
     blurb: 'Conduit, liquidtight y charola de malla, escalera o fibra de vidrio.' },
-  { id: 'gabinetes', name: 'Gabinetes y envolventes', short: 'Gabinetes', icon: Box,
+  { id: 'gabinetes', name: 'Gabinetes y envolventes', short: 'Gabinetes', icon: 'box',
     blurb: 'Gabinetes murales, armarios de piso y climatización de tableros.' },
-  { id: 'transformadores', name: 'Transformadores', short: 'Transformadores', icon: Zap,
+  { id: 'transformadores', name: 'Transformadores', short: 'Transformadores', icon: 'bolt',
     blurb: 'Distribución en poste o pedestal y transformadores secos.' },
-  { id: 'motores', name: 'Motores y accionamientos', short: 'Motores', icon: Cog,
+  { id: 'motores', name: 'Motores y accionamientos', short: 'Motores', icon: 'cog',
     blurb: 'Motores eléctricos, servos y control de velocidad.' },
-  { id: 'sensores', name: 'Sensores e instrumentación', short: 'Sensores', icon: Radar,
+  { id: 'sensores', name: 'Sensores e instrumentación', short: 'Sensores', icon: 'broadcast-tower',
     blurb: 'Fotoeléctricos, encoders, presión, temperatura y visión.' },
-  { id: 'iluminacion', name: 'Iluminación industrial', short: 'Iluminación', icon: Lightbulb,
+  { id: 'iluminacion', name: 'Iluminación industrial', short: 'Iluminación', icon: 'lightbulb',
     blurb: 'Campanas LED, vapor tight y luminarias para áreas clasificadas.' },
-  { id: 'conexion', name: 'Conexión y puesta a tierra', short: 'Conexión', icon: Plug,
+  { id: 'conexion', name: 'Conexión y puesta a tierra', short: 'Conexión', icon: 'plug',
     blurb: 'Tomas industriales, clemas, conectores y sistemas de tierra.' },
-  { id: 'neumatica', name: 'Neumática', short: 'Neumática', icon: Wind,
+  { id: 'neumatica', name: 'Neumática', short: 'Neumática', icon: 'wind',
     blurb: 'Cilindros, válvulas y preparación de aire.' },
 ]
 

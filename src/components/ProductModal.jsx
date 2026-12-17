@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { ChevronLeft, ChevronRight, MessageCircle, X, Info } from 'lucide-react'
+import Icon from './Icon'
 
 export default function ProductModal({ product, category, position, quoteHref, onClose, onPrev, onNext }) {
   const dialog = useRef(null)
@@ -41,9 +41,9 @@ export default function ProductModal({ product, category, position, quoteHref, o
         <div className="relative flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100 p-8 md:aspect-auto md:min-h-[440px] md:p-12">
           <img src={product.image} alt={`${product.brand} ${product.name}`} className="max-h-[320px] w-auto object-contain mix-blend-multiply" />
           <div className="absolute inset-x-4 bottom-4 flex items-center justify-between">
-            <NavBtn label="Producto anterior" onClick={onPrev}><ChevronLeft className="size-5" /></NavBtn>
+            <NavBtn label="Producto anterior" onClick={onPrev}><Icon name="chevron-left" className="text-xl" /></NavBtn>
             <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-semibold tabular-nums text-slate-600 shadow-sm">{position}</span>
-            <NavBtn label="Producto siguiente" onClick={onNext}><ChevronRight className="size-5" /></NavBtn>
+            <NavBtn label="Producto siguiente" onClick={onNext}><Icon name="chevron-right" className="text-xl" /></NavBtn>
           </div>
         </div>
 
@@ -56,7 +56,7 @@ export default function ProductModal({ product, category, position, quoteHref, o
               aria-label="Cerrar"
               className="-mr-2 -mt-2 inline-flex size-11 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 hover:text-ink-900"
             >
-              <X className="size-5" />
+              <Icon name="times" className="text-xl" />
             </button>
           </div>
 
@@ -66,7 +66,7 @@ export default function ProductModal({ product, category, position, quoteHref, o
           {product.extra && <p className="mt-2 text-slate-600">{product.extra}</p>}
 
           <div className="mt-6 flex gap-3 rounded-xl bg-slate-50 p-4 text-sm leading-relaxed text-slate-600">
-            <Info className="mt-0.5 size-4 shrink-0 text-brand-500" aria-hidden />
+            <Icon name="info-circle" className="mt-0.5 text-base shrink-0 text-brand-500" />
             <p>
               Para cotizar comparta marca, número de parte, cantidad y fecha requerida. Disponibilidad y
               especificaciones se confirman por escrito.
@@ -80,7 +80,7 @@ export default function ProductModal({ product, category, position, quoteHref, o
               rel="noopener noreferrer"
               className="flex h-12 items-center justify-center gap-2 rounded-lg bg-brand-600 font-semibold text-white transition hover:bg-brand-700"
             >
-              <MessageCircle className="size-5" aria-hidden />
+              <Icon name="whatsapp" className="text-xl" />
               Cotizar este producto
             </a>
             <p className="mt-3 text-center text-xs text-slate-400">Imagen de referencia.</p>

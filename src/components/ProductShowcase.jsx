@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight, LayoutGrid, GalleryHorizontal, MessageCircle, Search } from 'lucide-react'
+import Icon from './Icon'
 import { CATEGORIES, PRODUCTS } from '../data/catalog'
 import { waLink } from '../lib/contact'
 import ProductModal from './ProductModal'
 
 const catName = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.short]))
-const quoteMsg = (p) => `Hola ECOZ, quiero cotizar: ${p.brand} ${p.name}. Cantidad: __`
+const quoteMsg = (p) => `Hola ECOZ, quiero cotizar: ${p.brand} ${p.name}. Cantidad:`
 
 export default function ProductShowcase({ category, onCategoryChange }) {
   const [view, setView] = useState('carousel') // 'carousel' | 'grid'
@@ -33,7 +33,7 @@ export default function ProductShowcase({ category, onCategoryChange }) {
           <div className="flex flex-wrap items-center gap-3">
             <label className="relative flex-1 sm:flex-none">
               <span className="sr-only">Buscar producto o marca</span>
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400" aria-hidden />
+              <Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 text-base -translate-y-1/2 text-slate-400" />
               <input
                 type="search"
                 value={query}
@@ -44,9 +44,9 @@ export default function ProductShowcase({ category, onCategoryChange }) {
             </label>
             <div className="flex rounded-lg border border-slate-200 p-1" role="group" aria-label="Vista">
               {[
-                { id: 'carousel', icon: GalleryHorizontal, label: 'Carrusel' },
-                { id: 'grid', icon: LayoutGrid, label: 'Cuadrícula' },
-              ].map(({ id, icon: Icon, label }) => (
+                { id: 'carousel', icon: 'images', label: 'Carrusel' },
+                { id: 'grid', icon: 'th-large', label: 'Cuadrícula' },
+              ].map(({ id, icon, label }) => (
                 <button
                   key={id}
                   type="button"
@@ -58,7 +58,7 @@ export default function ProductShowcase({ category, onCategoryChange }) {
                     view === id ? 'bg-ink-900 text-white' : 'text-slate-500 hover:bg-slate-100'
                   }`}
                 >
-                  <Icon className="size-[18px]" aria-hidden />
+                  <Icon name={icon} className="text-[18px]" />
                 </button>
               ))}
             </div>
@@ -103,7 +103,7 @@ export default function ProductShowcase({ category, onCategoryChange }) {
                 rel="noopener noreferrer"
                 className="mt-5 inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-3 font-semibold text-white hover:bg-brand-700"
               >
-                <MessageCircle className="size-5" aria-hidden /> Preguntar disponibilidad
+                <Icon name="whatsapp" className="text-xl" /> Preguntar disponibilidad
               </a>
             </div>
           </div>
@@ -208,7 +208,7 @@ function Carousel({ items, onOpen }) {
 }
 
 function ArrowButton({ dir, ...props }) {
-  const Icon = dir === 'prev' ? ChevronLeft : ChevronRight
+  const icon = dir === 'prev' ? 'chevron-left' : 'chevron-right'
   return (
     <button
       type="button"
@@ -216,7 +216,7 @@ function ArrowButton({ dir, ...props }) {
       className="inline-flex size-11 items-center justify-center rounded-full border border-slate-200 bg-white text-ink-900 transition hover:border-brand-400 hover:text-brand-600 disabled:pointer-events-none disabled:opacity-35"
       {...props}
     >
-      <Icon className="size-5" aria-hidden />
+      <Icon name={icon} className="text-xl" />
     </button>
   )
 }
@@ -253,7 +253,7 @@ function ProductCard({ product, onOpen, compact = false }) {
             rel="noopener noreferrer"
             className="flex h-11 items-center justify-center gap-2 rounded-lg bg-slate-100 text-sm font-semibold text-ink-900 transition group-hover:bg-brand-600 group-hover:text-white"
           >
-            <MessageCircle className="size-4" aria-hidden />
+            <Icon name="whatsapp" className="text-base" />
             Cotizar
           </a>
         </div>

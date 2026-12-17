@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Phone, Mail, MapPin, MessageCircle, Send } from 'lucide-react'
+import Icon from './Icon'
 import { CATEGORIES } from '../data/catalog'
 import { CONTACT, waLink } from '../lib/contact'
 
@@ -46,7 +46,7 @@ export default function Contact() {
             {CONTACT.phones.map((ph) => (
               <li key={ph.tel} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 pr-3">
                 <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-brand-500/15 text-brand-300">
-                  <Phone className="size-5" aria-hidden />
+                  <Icon name="phone-alt" className="text-xl" />
                 </span>
                 <a href={`tel:${ph.tel}`} className="flex-1 font-display text-xl font-semibold tabular-nums hover:text-brand-200">
                   {ph.label}
@@ -58,13 +58,13 @@ export default function Contact() {
                   aria-label={`WhatsApp ${ph.label}`}
                   className="inline-flex size-11 items-center justify-center rounded-lg bg-[#25D366] text-white transition hover:brightness-110"
                 >
-                  <MessageCircle className="size-5" aria-hidden />
+                  <Icon name="whatsapp" className="text-xl" />
                 </a>
               </li>
             ))}
             <li className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3">
               <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-brand-500/15 text-brand-300">
-                <Mail className="size-5" aria-hidden />
+                <Icon name="envelope" className="text-xl" />
               </span>
               <a href={`mailto:${CONTACT.email}`} className="break-all text-lg font-medium hover:text-brand-200">
                 {CONTACT.email}
@@ -72,7 +72,7 @@ export default function Contact() {
             </li>
             <li className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3">
               <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-brand-500/15 text-brand-300">
-                <MapPin className="size-5" aria-hidden />
+                <Icon name="map-marker-alt" className="text-xl" />
               </span>
               <span className="text-lg font-medium">{CONTACT.city} · Envíos a todo México</span>
             </li>
@@ -121,7 +121,7 @@ export default function Contact() {
             type="submit"
             className="mt-6 inline-flex h-13 w-full items-center justify-center gap-2 rounded-lg bg-brand-600 py-3.5 font-semibold text-white transition hover:bg-brand-700"
           >
-            <Send className="size-5" aria-hidden />
+            <Icon name="whatsapp" className="text-xl" />
             Enviar por WhatsApp
           </button>
           <p className="mt-3 text-center text-xs text-slate-500">
