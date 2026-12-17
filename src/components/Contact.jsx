@@ -42,13 +42,13 @@ export default function Contact() {
             Comparta marca, número de parte, cantidad y fecha requerida. Le ayudamos a revisar las opciones de suministro.
           </p>
 
-          <ul className="mt-10 space-y-3">
+          <ul className="mt-10 space-y-3 font-sans text-[17px]">
             {CONTACT.phones.map((ph) => (
               <li key={ph.tel} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 pr-3">
                 <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-brand-500/15 text-brand-300">
                   <Icon name="phone-alt" className="text-xl" />
                 </span>
-                <a href={`tel:${ph.tel}`} className="flex-1 font-display text-lg font-semibold tabular-nums hover:text-brand-200">
+                <a href={`tel:${ph.tel}`} className="flex-1 font-semibold tabular-nums hover:text-brand-200">
                   {ph.label}
                 </a>
                 <a
@@ -66,7 +66,7 @@ export default function Contact() {
               <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-brand-500/15 text-brand-300">
                 <Icon name="envelope" className="text-xl" />
               </span>
-              <a href={`mailto:${CONTACT.email}`} className="break-all text-lg font-normal hover:text-brand-200">
+              <a href={`mailto:${CONTACT.email}`} className="break-all font-semibold hover:text-brand-200">
                 {CONTACT.email}
               </a>
             </li>
@@ -74,7 +74,7 @@ export default function Contact() {
               <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-brand-500/15 text-brand-300">
                 <Icon name="map-marker-alt" className="text-xl" />
               </span>
-              <span className="text-lg font-normal">{CONTACT.city} · Envíos a todo México</span>
+              <span>{CONTACT.city} · Envíos a todo México</span>
             </li>
           </ul>
         </div>
