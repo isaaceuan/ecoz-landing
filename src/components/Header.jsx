@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Icon from './Icon'
-import logo from '../assets/logo-ecoz.png'
+import logo from '../assets/logo-ecoz.webp'
 import { waLink } from '../lib/contact'
 
 const NAV = [

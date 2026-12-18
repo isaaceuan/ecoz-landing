@@ -1,4 +1,4 @@
-import logo from '../assets/logo-ecoz.png'
+import logo from '../assets/logo-ecoz.webp'
 import { CATEGORIES } from '../data/catalog'
 import { CONTACT } from '../lib/contact'
 

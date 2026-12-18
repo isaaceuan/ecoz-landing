@@ -1,5 +1,19 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 100 700;
+  font-display: swap;
+  src: url("@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Sora";
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("@fontsource-variable/sora/files/sora-latin-wght-normal.woff2") format("woff2");
+}
+
 /*
   Paleta ECOZ — azul eléctrico del logotipo sobre azul noche industrial.
   ink: fondos oscuros · brand: azul de marca · volt: acento de seguridad (CTAs puntuales)

@@ -1,11 +1,13 @@
 import { BRANDS } from '../data/catalog'
+import { useNearViewport } from '../lib/useNearViewport'
 
 const rowSize = Math.ceil(BRANDS.length / 3)
 const ROWS = [BRANDS.slice(0, rowSize), BRANDS.slice(rowSize, 2 * rowSize), BRANDS.slice(2 * rowSize)]
 
 export default function Brands() {
+  const [section, loadImages] = useNearViewport()
   return (
-    <section id="marcas" className="section-top relative overflow-hidden bg-gradient-to-b from-ink-900 to-ink-950 pb-20 text-white sm:pb-24">
+    <section ref={section} id="marcas" className="section-top relative overflow-hidden bg-gradient-to-b from-ink-900 to-ink-950 pb-20 text-white sm:pb-24">
       <div className="container-x relative text-center">
         <p className="font-display text-base font-semibold text-brand-300">Portafolio</p>
         <h2 className="mx-auto mt-2 max-w-3xl text-section font-bold leading-[1.05] text-white">
@@ -26,7 +28,7 @@ export default function Brands() {
                   aria-hidden={i >= row.length}
                   className="flex h-20 w-40 items-center justify-center rounded-xl bg-white px-5 py-4 opacity-80 grayscale-75 transition-[opacity,filter] duration-300 ease-out hover:opacity-100 hover:grayscale-0 active:opacity-100 active:grayscale-0 sm:h-24 sm:w-48 sm:px-6 sm:py-5 motion-reduce:aria-hidden:hidden"
                 >
-                  <img src={logo} alt={name} title={name} className="max-h-full max-w-full object-contain" />
+                  <img src={loadImages ? logo : undefined} alt={name} title={name} width="144" height="56" loading="lazy" decoding="async" className="max-h-full max-w-full object-contain" />
                 </li>
               ))}
             </ul>

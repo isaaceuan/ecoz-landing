@@ -3,11 +3,13 @@ import Icon from './Icon'
 import { CATEGORIES, PRODUCTS } from '../data/catalog'
 import { waLink } from '../lib/contact'
 import ProductModal from './ProductModal'
+import { useNearViewport } from '../lib/useNearViewport'
 
 const catName = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.short]))
 const quoteMsg = (p) => `Hola ECOZ, quiero cotizar: ${p.brand} ${p.name}. Cantidad:`
 
 export default function ProductShowcase({ category, onCategoryChange }) {
+  const [section, loadImages] = useNearViewport()
   const [view, setView] = useState('carousel') // 'carousel' | 'grid'
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(null) // índice en `items` para el modal
@@ -19,7 +21,7 @@ export default function ProductShowcase({ category, onCategoryChange }) {
   }, [category, query])
 
   return (
-    <section id="productos" className="section-top pb-20 sm:pb-28">
+    <section ref={section} id="productos" className="section-top pb-20 sm:pb-28">
       <div className="container-x">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl max-md:mx-auto">
@@ -108,13 +110,13 @@ export default function ProductShowcase({ category, onCategoryChange }) {
             </div>
           </div>
         ) : view === 'carousel' ? (
-          <Carousel key={`${category}-${query}`} items={items} onOpen={setActive} />
+          <Carousel key={`${category}-${query}`} items={items} onOpen={setActive} loadImages={loadImages} />
         ) : (
           <div className="container-x">
             <ul className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
               {items.map((p, i) => (
                 <li key={p.id}>
-                  <ProductCard product={p} onOpen={() => setActive(i)} compact />
+                  <ProductCard product={p} onOpen={() => setActive(i)} compact loadImages={loadImages} />
                 </li>
               ))}
             </ul>
@@ -137,7 +139,7 @@ export default function ProductShowcase({ category, onCategoryChange }) {
   )
 }
 
-function Carousel({ items, onOpen }) {
+function Carousel({ items, onOpen, loadImages }) {
   const track = useRef(null)
   const [progress, setProgress] = useState(0)
   const [edges, setEdges] = useState({ start: true, end: false })
@@ -185,7 +187,7 @@ function Carousel({ items, onOpen }) {
             key={p.id}
             className="w-[78%] shrink-0 snap-start sm:w-[calc((100%-1.5rem)/2.3)] lg:w-[calc((100%-4.5rem)/3.4)] xl:w-[300px]"
           >
-            <ProductCard product={p} onOpen={() => onOpen(i)} />
+            <ProductCard product={p} onOpen={() => onOpen(i)} loadImages={loadImages} />
           </div>
         ))}
       </div>
@@ -221,13 +223,13 @@ function ArrowButton({ dir, ...props }) {
   )
 }
 
-function ProductCard({ product, onOpen, compact = false }) {
+function ProductCard({ product, onOpen, compact = false, loadImages }) {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-md">
       <button type="button" onClick={onOpen} className="flex flex-1 flex-col text-left" aria-label={`Ver ${product.brand} ${product.name}`}>
         <div className={`relative overflow-hidden bg-gradient-to-b from-slate-50 to-white ${compact ? 'aspect-square' : 'aspect-[4/3.4]'}`}>
           <img
-            src={product.image}
+            src={loadImages ? product.image : undefined}
             alt={`${product.brand} ${product.name}`}
             loading="lazy"
             decoding="async"

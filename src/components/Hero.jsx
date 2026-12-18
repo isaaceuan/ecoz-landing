@@ -9,18 +9,25 @@ import { BRANDS, CATEGORIES } from '../data/catalog'
 import tablero from '../assets/hero/tablero.webp'
 import electricista from '../assets/hero/electricista.webp'
 import salaControl from '../assets/hero/sala-control.webp'
+import tableroWide from '../assets/hero/tablero.avif'
+import tableroPortrait from '../assets/hero/tablero-portrait.avif'
+import electricistaWide from '../assets/hero/electricista.avif'
+import electricistaPortrait from '../assets/hero/electricista-portrait.avif'
+import salaWide from '../assets/hero/sala-control.avif'
+import salaPortrait from '../assets/hero/sala-control-portrait.avif'
 
 /*
   Fotografías de uso libre (Licencia Unsplash: uso comercial sin atribución obligatoria).
   - Tablero de control: unsplash.com/photos/NAchd3UmxXo
   - Electricista con multímetro: unsplash.com/photos/PkHf7BUWbtk
   - Sala de control: unsplash.com/photos/C3DfIgig1j8
-  Para cambiarlas, reemplace los archivos en src/assets/hero/ (recomendado 1920×1080 WebP).
+  Mantener las versiones AVIF horizontal y vertical junto al WebP de respaldo.
+  El primer par de AVIF también se precarga en index.html.
 */
 const SLIDES = [
-  { src: tablero, caption: 'Tableros de control y automatización' },
-  { src: electricista, caption: 'Mantenimiento eléctrico industrial' },
-  { src: salaControl, caption: 'Distribución y control de potencia' },
+  { src: tablero, wide: tableroWide, portrait: tableroPortrait, caption: 'Tableros de control y automatización' },
+  { src: electricista, wide: electricistaWide, portrait: electricistaPortrait, caption: 'Mantenimiento eléctrico industrial' },
+  { src: salaControl, wide: salaWide, portrait: salaPortrait, caption: 'Distribución y control de potencia' },
 ]
 
 const controlClass = 'inline-flex size-11 items-center justify-center rounded-full border border-white/35 bg-ink-950/25 text-white transition hover:bg-white/20'
@@ -53,14 +60,20 @@ export default function Hero() {
           onAutoplayStart={() => setPlaying(true)}
           onAutoplayStop={() => setPlaying(false)}
         >
-          {SLIDES.map(({ src, caption }, i) => (
+          {SLIDES.map(({ src, wide, portrait, caption }, i) => (
             <SwiperSlide key={src}>
-              <img
-                src={src}
-                alt={caption}
-                fetchPriority={i === 0 ? 'high' : 'auto'}
-                className="size-full object-cover"
-              />
+              <picture>
+                <source type="image/avif" media="(max-aspect-ratio: 3/4)" srcSet={portrait} width="720" height="960" />
+                <source type="image/avif" srcSet={wide} />
+                <img
+                  src={src}
+                  width="1280"
+                  height="960"
+                  alt={caption}
+                  fetchPriority={i === 0 ? 'high' : 'low'}
+                  className="size-full object-cover"
+                />
+              </picture>
             </SwiperSlide>
           ))}
         </Swiper>
