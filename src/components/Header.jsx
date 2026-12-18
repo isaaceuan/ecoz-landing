@@ -13,7 +13,7 @@ const NAV = [
 ]
 
 export default function Header() {
-  const { count, openCart } = useCart()
+  const { count, openCart, addSequence } = useCart()
   const menu = useRef(null)
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -66,13 +66,16 @@ export default function Header() {
             aria-label={`Abrir carrito, ${count} ${count === 1 ? 'unidad' : 'unidades'}`}
             className="relative inline-flex size-11 items-center justify-center rounded-lg text-white hover:bg-white/10"
           >
-            <Icon name="shopping-cart" className="text-xl" />
+            <Icon key={addSequence} name="shopping-cart" className={addSequence ? 'text-xl motion-safe:animate-cart-pop' : 'text-xl'} />
             {count > 0 && (
               <span className="absolute -right-1 -top-0.5 min-w-5 rounded-full bg-volt-400 px-1 text-xs font-bold leading-5 text-ink-950">
                 {count > 99 ? '99+' : count}
               </span>
             )}
           </button>
+          <span role="status" className="sr-only">
+            {addSequence > 0 && `Carrito actualizado. ${count} ${count === 1 ? 'unidad' : 'unidades'}.`}
+          </span>
           <QuoteAction
             className="hidden items-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700 sm:inline-flex"
           >
@@ -128,7 +131,7 @@ export default function Header() {
             </a>
           ))}
           <QuoteAction
-            onOpen={() => menu.current.close()}
+            onClick={() => menu.current.close()}
             className="mt-6 inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 p-3 text-sm font-semibold text-white"
           >
             <Icon name="whatsapp" className="text-[18px]" />

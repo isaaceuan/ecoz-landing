@@ -16,6 +16,7 @@ function initialCart() {
 
 export default function CartProvider({ children }) {
   const [cart, setCart] = useState(initialCart)
+  const [addSequence, setAddSequence] = useState(0)
   const [storageError, setStorageError] = useState(false)
   const dialog = useRef(null)
   const items = Object.entries(cart).map(([id, quantity]) => ({ product: catalog.get(id), quantity }))
@@ -46,11 +47,11 @@ export default function CartProvider({ children }) {
 
   function add(id) {
     update(setQuantity(cart, id, (cart[id] ?? 0) + 1))
-    openCart()
+    setAddSequence((value) => value + 1)
   }
 
   return (
-    <CartContext.Provider value={{ add, count, openCart }}>
+    <CartContext.Provider value={{ add, count, openCart, addSequence }}>
       {children}
       <CartDrawer
         dialog={dialog}

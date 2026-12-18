@@ -42,6 +42,13 @@
 
   --animate-marquee: marquee 40s linear infinite;
   --animate-fade-up: fade-up 0.7s ease-out both;
+  --animate-cart-pop: cart-pop 460ms ease-out;
+
+  @keyframes cart-pop {
+    0%, 100% { transform: translateY(0) scale(1); }
+    35% { transform: translateY(-4px) scale(1.25) rotate(-8deg); color: var(--color-volt-400); }
+    65% { transform: translateY(1px) scale(0.95) rotate(4deg); }
+  }
 
   @keyframes marquee {
     from { transform: translateX(0); }
