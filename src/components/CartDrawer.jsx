@@ -10,7 +10,7 @@ const stepButton = 'size-10 text-brand-700 hover:bg-brand-50 disabled:text-slate
 function CartItem({ product, quantity, onQuantity }) {
   const title = product.brand + ' ' + product.name
   return (
-    <li className="flex gap-3 py-5">
+    <li className="flex gap-3 py-3 sm:py-5">
       <img src={product.image} alt="" loading="lazy" width="72" height="72" className="size-16 rounded-lg bg-slate-50 object-contain p-1 sm:size-20" />
       <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold text-brand-700">{product.brand}</p>
@@ -97,7 +97,7 @@ function Checkout({ items, draft, onBack }) {
           </ul>
         </div>
       </div>
-      <div className="border-t border-slate-200 p-5">
+      <div className="border-t border-slate-200 px-5 py-3 sm:py-5">
         {error && <p role="alert" className="mb-3 text-sm text-red-700">{error}</p>}
         <p className="mb-3 text-sm text-slate-600">WhatsApp abrirá el mensaje con sus datos y productos. Revíselo y pulse Enviar.</p>
         <button type="submit" className={primary}><Icon name="whatsapp" className="text-xl" /> Cotizar por WhatsApp</button>
@@ -123,10 +123,10 @@ export default function CartDrawer({ dialog, items, storageError, onQuantity, on
       }}
     >
       <div className="flex h-full flex-col">
-        <div className="flex items-center justify-between gap-3 bg-ink-950 px-5 py-4 text-white">
+        <div className="flex min-h-14 shrink-0 items-center justify-between gap-3 bg-ink-950 px-5 text-white sm:py-4">
           <div className="flex items-center gap-3">
             <Icon name="shopping-cart" className="text-brand-300" />
-            <h2 id="cart-title" className="text-xl font-semibold text-white" aria-live="polite">
+            <h2 id="cart-title" className="text-base font-semibold text-white sm:text-xl" aria-live="polite">
               {showCheckout ? 'Datos de contacto' : 'Carrito de cotización'}
             </h2>
           </div>
@@ -147,7 +147,7 @@ export default function CartDrawer({ dialog, items, storageError, onQuantity, on
         ) : (
           <>
             <div className="flex-1 overflow-y-auto px-5 sm:px-7">
-              <div className="flex items-center justify-between gap-2 border-b border-slate-200 py-4 text-sm">
+              <div className="flex items-center justify-between gap-2 border-b border-slate-200 py-3 text-sm sm:py-4">
                 <span className="font-semibold">{items.length} {items.length === 1 ? 'producto' : 'productos'}</span>
                 {confirmClear ? (
                   <div className="flex gap-3">
@@ -164,7 +164,7 @@ export default function CartDrawer({ dialog, items, storageError, onQuantity, on
                 ))}
               </ul>
             </div>
-            <div className="space-y-2 border-t border-slate-200 p-5">
+            <div className="space-y-1 border-t border-slate-200 px-5 py-3 sm:space-y-2 sm:py-5">
               <button type="button" className={primary} onClick={() => { setCheckout(true); setConfirmClear(false) }}>
                 Cotizar <Icon name="arrow-right" />
               </button>

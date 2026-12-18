@@ -40,9 +40,9 @@ export default function Header() {
         scrolled ? 'border-b border-white/10 bg-ink-950/90 backdrop-blur-md' : 'bg-transparent'
       }`}
     >
-      <div className="container-x flex h-[72px] items-center justify-between gap-6">
+      <div className="container-x flex h-14 items-center justify-between gap-6 sm:h-[72px]">
         <a href="#inicio" className="shrink-0" aria-label="ECOZ Industrial, ir al inicio">
-          <img src={logo} alt="ECOZ Industrial" width="136" height="48" className="h-10 w-auto sm:h-11" />
+          <img src={logo} alt="ECOZ Industrial" width="136" height="48" className="h-8 w-auto sm:h-11" />
         </a>
 
         <nav aria-label="Principal" className="hidden lg:block">
@@ -66,9 +66,9 @@ export default function Header() {
             aria-label={`Abrir carrito, ${count} ${count === 1 ? 'unidad' : 'unidades'}`}
             className="relative inline-flex size-11 items-center justify-center rounded-lg text-white hover:bg-white/10"
           >
-            <Icon key={addSequence} name="shopping-cart" className={addSequence ? 'text-xl motion-safe:animate-cart-pop' : 'text-xl'} />
+            <Icon key={addSequence} name="shopping-cart" className={`text-lg sm:text-xl ${addSequence ? 'motion-safe:animate-cart-pop' : ''}`} />
             {count > 0 && (
-              <span className="absolute -right-1 -top-0.5 min-w-5 rounded-full bg-volt-400 px-1 text-xs font-bold leading-5 text-ink-950">
+              <span className="absolute right-0 top-0 min-w-[18px] rounded-full bg-volt-400 px-1 text-[11px] font-bold leading-[18px] text-ink-950 sm:-right-1 sm:-top-0.5 sm:min-w-5 sm:text-xs sm:leading-5">
                 {count > 99 ? '99+' : count}
               </span>
             )}
@@ -93,7 +93,7 @@ export default function Header() {
             aria-controls="mobile-nav"
             aria-label="Abrir menú"
           >
-            <Icon name="bars" className="text-2xl" />
+            <Icon name="bars" className="text-xl sm:text-2xl" />
           </button>
         </div>
       </div>
@@ -108,7 +108,7 @@ export default function Header() {
           if (event.clientX < event.currentTarget.getBoundingClientRect().left) menu.current.close()
         }}
       >
-        <div className="flex h-[72px] items-center justify-between px-5">
+        <div className="flex h-14 items-center justify-between px-5 sm:h-[72px]">
           <span className="font-display text-lg font-semibold">Menú</span>
           <button
             type="button"
@@ -116,7 +116,7 @@ export default function Header() {
             onClick={() => menu.current.close()}
             className="inline-flex size-11 items-center justify-center rounded-lg hover:bg-white/10"
           >
-            <Icon name="times" className="text-2xl" />
+            <Icon name="times" className="text-xl sm:text-2xl" />
           </button>
         </div>
         <nav aria-label="Móvil" className="flex flex-col gap-1 px-5 pb-8 pt-2">
