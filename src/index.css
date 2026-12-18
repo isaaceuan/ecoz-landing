@@ -94,6 +94,11 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
     display 300ms allow-discrete, overlay 300ms allow-discrete;
 }
 
+.mobile-menu.cart-panel {
+  width: min(100%, 30rem);
+  max-width: 100%;
+}
+
 .mobile-menu::backdrop {
   background: rgb(4 16 31 / 65%);
   opacity: 0;

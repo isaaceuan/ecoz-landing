@@ -4,7 +4,7 @@ import { Autoplay, EffectFade } from 'swiper/modules'
 import 'swiper/css'
 import 'swiper/css/effect-fade'
 import Icon from './Icon'
-import { waLink } from '../lib/contact'
+import QuoteAction from './QuoteAction'
 import { BRANDS, CATEGORIES } from '../data/catalog'
 import tablero from '../assets/hero/tablero.webp'
 import electricista from '../assets/hero/electricista.webp'
@@ -107,15 +107,12 @@ export default function Hero() {
               Ver productos
               <Icon name="arrow-right" className="text-xl transition group-hover:translate-x-1" />
             </a>
-            <a
-              href={waLink('Hola ECOZ, me gustaría solicitar una cotización.')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/25 px-6 py-3.5 font-semibold text-white transition hover:border-white/50 hover:bg-white/5"
+            <QuoteAction
+              className="pointer-events-auto inline-flex items-center justify-center gap-2 rounded-lg border border-white/25 px-6 py-3.5 font-semibold text-white transition hover:border-white/50 hover:bg-white/5"
             >
               <Icon name="whatsapp" className="text-xl" />
               Cotizar por WhatsApp
-            </a>
+            </QuoteAction>
           </div>
 
         </div>

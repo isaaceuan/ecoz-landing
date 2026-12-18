@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import Icon from './Icon'
 import logo from '../assets/logo-ecoz.webp'
-import { waLink } from '../lib/contact'
+import QuoteAction from './QuoteAction'
+import { useCart } from '../lib/useCart'
 
 const NAV = [
   { href: '#categorias', label: 'Categorías' },
@@ -12,6 +13,7 @@ const NAV = [
 ]
 
 export default function Header() {
+  const { count, openCart } = useCart()
   const menu = useRef(null)
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -59,15 +61,24 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href={waLink('Hola ECOZ, me gustaría solicitar una cotización.')}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button" onClick={openCart} aria-haspopup="dialog" aria-controls="carrito"
+            aria-label={`Abrir carrito, ${count} ${count === 1 ? 'unidad' : 'unidades'}`}
+            className="relative inline-flex size-11 items-center justify-center rounded-lg text-white hover:bg-white/10"
+          >
+            <Icon name="shopping-cart" className="text-xl" />
+            {count > 0 && (
+              <span className="absolute -right-1 -top-0.5 min-w-5 rounded-full bg-volt-400 px-1 text-xs font-bold leading-5 text-ink-950">
+                {count > 99 ? '99+' : count}
+              </span>
+            )}
+          </button>
+          <QuoteAction
             className="hidden items-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700 sm:inline-flex"
           >
             <Icon name="whatsapp" className="text-base" />
             Cotizar ahora
-          </a>
+          </QuoteAction>
           <button
             type="button"
             onClick={() => {
@@ -116,15 +127,13 @@ export default function Header() {
               {item.label}
             </a>
           ))}
-          <a
-            href={waLink('Hola ECOZ, me gustaría solicitar una cotización.')}
-            target="_blank"
-            rel="noopener noreferrer"
+          <QuoteAction
+            onOpen={() => menu.current.close()}
             className="mt-6 inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 p-3 text-sm font-semibold text-white"
           >
             <Icon name="whatsapp" className="text-[18px]" />
             Cotizar por WhatsApp
-          </a>
+          </QuoteAction>
         </nav>
       </dialog>
     </header>

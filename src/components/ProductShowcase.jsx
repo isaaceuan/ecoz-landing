@@ -4,9 +4,9 @@ import { CATEGORIES, PRODUCTS } from '../data/catalog'
 import { waLink } from '../lib/contact'
 import ProductModal from './ProductModal'
 import { useNearViewport } from '../lib/useNearViewport'
+import { useCart } from '../lib/useCart'
 
 const catName = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.short]))
-const quoteMsg = (p) => `Hola ECOZ, quiero cotizar: ${p.brand} ${p.name}. Cantidad:`
 
 export default function ProductShowcase({ category, onCategoryChange }) {
   const [section, loadImages] = useNearViewport()
@@ -129,7 +129,6 @@ export default function ProductShowcase({ category, onCategoryChange }) {
           product={items[active]}
           category={catName[items[active].category]}
           position={`${active + 1} / ${items.length}`}
-          quoteHref={waLink(quoteMsg(items[active]))}
           onClose={() => setActive(null)}
           onPrev={() => setActive((i) => (i - 1 + items.length) % items.length)}
           onNext={() => setActive((i) => (i + 1) % items.length)}
@@ -224,6 +223,7 @@ function ArrowButton({ dir, ...props }) {
 }
 
 function ProductCard({ product, onOpen, compact = false, loadImages }) {
+  const { add } = useCart()
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-md">
       <button type="button" onClick={onOpen} className="flex flex-1 flex-col text-left" aria-label={`Ver ${product.brand} ${product.name}`}>
@@ -247,19 +247,17 @@ function ProductCard({ product, onOpen, compact = false, loadImages }) {
           {!compact && <p className="mt-2 line-clamp-2 text-[15px] leading-relaxed text-slate-600">{product.desc}</p>}
         </div>
       </button>
-      {!compact && (
-        <div className="px-5 pb-5">
-          <a
-            href={waLink(quoteMsg(product))}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex h-11 items-center justify-center gap-2 rounded-lg bg-slate-100 text-sm font-semibold text-ink-900 transition group-hover:bg-brand-600 group-hover:text-white"
-          >
-            <Icon name="whatsapp" className="text-base" />
-            Cotizar
-          </a>
-        </div>
-      )}
+      <div className={compact ? 'px-3 pb-3 sm:px-5 sm:pb-5' : 'px-5 pb-5'}>
+        <button
+          type="button"
+          onClick={() => add(product.id)}
+          aria-label={`Agregar al carrito: ${product.brand} ${product.name}`}
+          className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand-50 text-sm font-semibold text-brand-700 transition hover:bg-brand-600 hover:text-white"
+        >
+          <Icon name="cart-plus" className="text-base" />
+          <span>Agregar<span className={compact ? 'hidden sm:inline' : ''}> al carrito</span></span>
+        </button>
+      </div>
     </article>
   )
 }

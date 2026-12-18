@@ -1,11 +1,15 @@
 import { useEffect, useRef } from 'react'
 import Icon from './Icon'
+import { useCart } from '../lib/useCart'
 
-export default function ProductModal({ product, category, position, quoteHref, onClose, onPrev, onNext }) {
+export default function ProductModal({ product, category, position, onClose, onPrev, onNext }) {
+  const { add } = useCart()
   const dialog = useRef(null)
   // Guardamos los handlers en una ref para no re-ejecutar el efecto en cada render
   const handlers = useRef({ onClose, onPrev, onNext })
-  handlers.current = { onClose, onPrev, onNext }
+  useEffect(() => {
+    handlers.current = { onClose, onPrev, onNext }
+  }, [onClose, onPrev, onNext])
 
   useEffect(() => {
     const prevOverflow = document.body.style.overflow
@@ -74,15 +78,14 @@ export default function ProductModal({ product, category, position, quoteHref, o
           </div>
 
           <div className="mt-auto pt-8">
-            <a
-              href={quoteHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-12 items-center justify-center gap-2 rounded-lg bg-brand-600 font-semibold text-white transition hover:bg-brand-700"
+            <button
+              type="button"
+              onClick={() => { onClose(); add(product.id) }}
+              className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-brand-600 font-semibold text-white transition hover:bg-brand-700"
             >
-              <Icon name="whatsapp" className="text-xl" />
-              Cotizar este producto
-            </a>
+              <Icon name="cart-plus" className="text-xl" />
+              Agregar al carrito
+            </button>
             <p className="mt-3 text-center text-xs text-slate-600">Imagen de referencia.</p>
           </div>
         </div>
