@@ -6,7 +6,6 @@ import { CONTACT, waLink } from '../lib/contact'
 const field =
   'h-12 w-full rounded-lg border border-white/10 bg-white/5 px-4 text-base text-white outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:bg-white/[0.07] focus:ring-4 focus:ring-brand-500/20'
 
-const formId = import.meta.env.VITE_FORMSPREE_FORM_ID ?? 'xbgyazyp'
 const emptyForm = { nombre: '', empresa: '', email: '', telefono: '', categoria: '', mensaje: '' }
 
 export default function Contact() {
@@ -36,7 +35,7 @@ export default function Contact() {
 
   const onSubmit = async (e) => {
     e.preventDefault()
-    if (sending.current || sent || status === 'draft') return
+    if (sending.current || sent) return
     if (!form.nombre.trim() || !form.mensaje.trim()) {
       setError('Escriba su nombre y el detalle de su requerimiento.')
       return
@@ -46,22 +45,22 @@ export default function Contact() {
       window.open(waLink(buildMessage()), '_blank', 'noopener,noreferrer')
       return
     }
-    if (!formId) {
-      window.location.href = `mailto:${CONTACT.email}?subject=Solicitud%20de%20cotizaci%C3%B3n&body=${encodeURIComponent(buildMessage())}`
-      setStatus('draft')
-      return
-    }
 
     sending.current = true
     setStatus('sending')
     try {
-      const response = await fetch(`https://formspree.io/f/${formId}`, {
+      const response = await fetch('/api/contacto', {
         method: 'POST',
         headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, website: e.currentTarget.elements.website.value }),
         signal: AbortSignal.timeout(20000),
       })
-      if (!response.ok) throw new Error('Form submission failed')
+      if (response.status === 429 || response.status === 409) {
+        setStatus('idle')
+        setError(response.status === 429 ? 'Espere un minuto antes de volver a intentar.' : 'Ya hubo un intento con estos datos. Espere un minuto antes de repetirlo.')
+        return
+      }
+      if (!response.ok || !(await response.json()).ok) throw new Error('Form submission failed')
       setStatus('sent')
       setForm(emptyForm)
     } catch {
@@ -128,22 +127,22 @@ export default function Contact() {
           <h3 className="text-xl font-semibold text-white">Solicitar cotización</h3>
           <p className="mt-1 text-sm text-slate-300" aria-live="polite">
             {whatsapp ? 'Revise el mensaje en WhatsApp y pulse Enviar.' :
-              formId ? 'Recibiremos su solicitud por correo y responderemos a la dirección indicada.' :
-                'Se abrirá su aplicación de correo. Revise el mensaje y pulse Enviar.'}
+              'Recibiremos su solicitud por correo y responderemos a la dirección indicada.'}
           </p>
 
+          <input name="website" type="text" hidden tabIndex={-1} autoComplete="off" />
           <fieldset disabled={busy} className="mt-7 grid min-w-0 gap-4 sm:grid-cols-2">
             <Field label="Nombre" id="nombre">
-              <input id="nombre" autoComplete="name" value={form.nombre} onChange={set('nombre')} className={field} placeholder="Su nombre" required />
+              <input id="nombre" maxLength={100} autoComplete="name" value={form.nombre} onChange={set('nombre')} className={field} placeholder="Su nombre" required />
             </Field>
             <Field label="Empresa" id="empresa" optional>
-              <input id="empresa" autoComplete="organization" value={form.empresa} onChange={set('empresa')} className={field} placeholder="Nombre de la empresa" />
+              <input id="empresa" maxLength={150} autoComplete="organization" value={form.empresa} onChange={set('empresa')} className={field} placeholder="Nombre de la empresa" />
             </Field>
             <Field label="Correo electrónico" id="email" optional={whatsapp}>
-              <input id="email" type="email" autoComplete="email" value={form.email} onChange={set('email')} className={field} placeholder="nombre@empresa.com" required={!whatsapp} />
+              <input id="email" maxLength={254} type="email" autoComplete="email" value={form.email} onChange={set('email')} className={field} placeholder="nombre@empresa.com" required={!whatsapp} />
             </Field>
             <Field label="Teléfono" id="telefono" optional>
-              <input id="telefono" type="tel" autoComplete="tel" value={form.telefono} onChange={set('telefono')} className={field} placeholder="999 123 4567" />
+              <input id="telefono" maxLength={32} type="tel" autoComplete="tel" value={form.telefono} onChange={set('telefono')} className={field} placeholder="999 123 4567" />
             </Field>
             <Field label="Categoría" id="categoria" optional className="sm:col-span-2">
               <select id="categoria" value={form.categoria} onChange={set('categoria')} className={`${field} appearance-none`}>
@@ -155,7 +154,7 @@ export default function Contact() {
             </Field>
             <Field label="Requerimiento" id="mensaje" className="sm:col-span-2">
               <textarea
-                id="mensaje"
+                id="mensaje" maxLength={4000}
                 rows={4}
                 value={form.mensaje}
                 onChange={set('mensaje')}
@@ -171,11 +170,11 @@ export default function Contact() {
           <div className="mt-6 flex gap-2">
             <button
               type="submit"
-              disabled={busy || sent || status === 'draft'}
+              disabled={busy || sent}
               className={`inline-flex min-h-13 flex-1 items-center justify-center gap-2 rounded-lg px-2 py-3 text-sm font-semibold text-white transition disabled:cursor-default disabled:opacity-70 sm:text-base ${whatsapp ? 'bg-emerald-700 hover:bg-emerald-800' : 'bg-brand-600 hover:bg-brand-700'}`}
             >
               <Icon name={busy ? 'spinner' : sent ? 'check' : whatsapp ? 'whatsapp' : 'envelope'} className={`text-xl ${busy ? 'motion-safe:animate-spin' : ''}`} />
-              {busy ? 'Enviando…' : sent ? 'Solicitud enviada' : status === 'draft' ? 'Borrador preparado' : whatsapp ? 'Enviar por WhatsApp' : 'Enviar por correo'}
+              {busy ? 'Enviando…' : sent ? 'Solicitud enviada' : whatsapp ? 'Enviar por WhatsApp' : 'Enviar por correo'}
             </button>
             <button
               type="button"
@@ -195,7 +194,6 @@ export default function Contact() {
           </div>
           <div role="status" className="text-sm text-slate-200">
             {sent && <p className="mt-3">Gracias. Recibimos su solicitud de cotización.</p>}
-            {status === 'draft' && <p className="mt-3">Complete el envío en su aplicación de correo. Si no se abrió, <button type="button" className="underline" onClick={() => setStatus('idle')}>vuelva a intentarlo</button> o escriba a {CONTACT.email}.</p>}
           </div>
           <p className="mt-3 text-center text-xs text-slate-400">
             Disponibilidad, fabricación, normas y entrega conforme a cotización.
