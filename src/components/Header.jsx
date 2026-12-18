@@ -37,10 +37,10 @@ export default function Header() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled ? 'border-b border-white/10 bg-ink-950/90 backdrop-blur-md' : 'bg-transparent'
+        scrolled ? 'inset-shadow-[0_-1px_0_rgba(255,255,255,0.1)] bg-ink-950/90 backdrop-blur-md' : 'bg-transparent'
       }`}
     >
-      <div className="container-x flex h-15 items-center justify-between gap-6 sm:h-[72px]">
+      <div className="container-x site-bar flex items-center justify-between gap-6">
         <a href="#inicio" className="shrink-0" aria-label="ECOZ Industrial, ir al inicio">
           <img src={logo} alt="ECOZ Industrial" width="136" height="48" className="h-8 w-auto sm:h-11" />
         </a>
@@ -108,7 +108,7 @@ export default function Header() {
           if (event.clientX < event.currentTarget.getBoundingClientRect().left) menu.current.close()
         }}
       >
-        <div className="flex h-15 items-center justify-between px-5 sm:h-[72px]">
+        <div className="site-bar flex items-center justify-between px-5">
           <span className="font-display text-lg font-semibold">Menú</span>
           <button
             type="button"

@@ -71,6 +71,7 @@
 }
 
 @layer utilities {
+  .site-bar { @apply h-15 sm:h-[72px]; }
   .section-top { @apply pt-10 sm:pt-14; }
   .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
   .no-scrollbar { scrollbar-width: none; }
@@ -90,6 +91,7 @@
 }
 
 html:has(.mobile-menu[open]) { overflow: hidden; }
+html:has(.cart-panel[open]) header { background-color: var(--color-ink-950); }
 
 .mobile-menu {
   margin: 0 0 0 auto;

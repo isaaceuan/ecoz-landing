@@ -123,7 +123,7 @@ export default function CartDrawer({ dialog, items, storageError, onQuantity, on
       }}
     >
       <div className="flex h-full flex-col">
-        <div className="flex min-h-15 shrink-0 items-center justify-between gap-3 bg-ink-950 px-5 text-white sm:py-4">
+        <div className="site-bar flex shrink-0 items-center justify-between gap-3 bg-ink-950 px-5 text-white">
           <div className="flex items-center gap-3">
             <Icon name="shopping-cart" className="text-brand-300" />
             <h2 id="cart-title" className="text-base font-semibold text-white sm:text-xl" aria-live="polite">
