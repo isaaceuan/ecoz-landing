@@ -10,6 +10,8 @@ El formulario envía JSON a `POST /api/contacto` en el mismo dominio. La funció
 
 ## Pruebas
 
+Vercel BotID Basic protege únicamente los envíos POST a `/api/contacto`. El cliente inicia el desafío invisible en la compilación de producción. El servidor verifica la solicitud antes de usar SMTP. Si la comprobación falla, el cliente conserva los datos y puede elegir WhatsApp. La detección real se comprueba en un despliegue de Vercel. En `vercel dev`, BotID simula un visitante humano.
+
 `node --test` usa un servidor SMTP local sin credenciales reales. Para probar la función junto con el sitio usa `vercel dev`. El servidor de Vite por sí solo no ejecuta las funciones de Vercel.
 
 La protección en memoria limita a cinco intentos por IP y minuto y bloquea solicitudes idénticas durante un minuto por instancia. El estado se pierde al reiniciar y no se comparte entre instancias. Para imponer una cuota global se necesita un control compartido.

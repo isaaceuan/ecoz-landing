@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer'
+import { checkBotId } from 'botid/server'
 import { createHash } from 'node:crypto'
 import { CONTACT } from '../src/lib/contact.js'
 
@@ -30,7 +31,7 @@ function message(data, user) {
     replyTo: { address: data.email },
     subject: 'Nueva solicitud de cotización | ECOZ Industrial',
     text: rows.map(([label, value]) => label + ': ' + value).join('\n\n'),
-    html: '<div style="font:16px Arial;color:#132439;max-width:600px"><h2 style="background:#10243b;color:white;padding:20px">ECOZ Industrial</h2><h3>Solicitud de cotización</h3>' +
+    html: '<div style="font:16px Arial;color:#132439;max-width:600px"><h2 style="background:#10243b;color:white;padding:20px">ECOZ</h2><h3>Solicitud de cotización</h3>' +
       rows.map(([label, value]) => '<p><strong>' + label + '</strong><br>' + escapeHTML(value).replaceAll('\n', '<br>') + '</p>').join('') + '</div>',
   }
 }
@@ -45,7 +46,14 @@ async function sendMail(mail) {
   await transport.sendMail(mail)
 }
 
-export function createHandler(send = sendMail) {
+async function verifyVisitor() {
+  return checkBotId({
+    developmentOptions: { isDevelopment: process.env.VERCEL_ENV === 'development' },
+    advancedOptions: { checkLevel: 'basic' },
+  })
+}
+
+export function createHandler(send = sendMail, verify = verifyVisitor) {
   // Per-instance protection. Separate serverless instances do not share memory.
   const requests = new Map()
   const recent = new Map()
@@ -72,6 +80,12 @@ export function createHandler(send = sendMail) {
     const rate = requests.get(ip) || { count: 0, until: now + 60000 }
     if (++rate.count > 5 || requests.size >= 5000) return reply(429)
     requests.set(ip, rate)
+    try {
+      const visitor = await verify()
+      if (!visitor.isHuman || visitor.isBot) return reply(403)
+    } catch {
+      return reply(503)
+    }
     const key = createHash('sha256').update(JSON.stringify(data)).digest('hex')
     if (recent.has(key)) return reply(409)
     recent.set(key, now + 60000)

@@ -12,6 +12,7 @@
   "dependencies": {
     "@fontsource-variable/ibm-plex-sans": "^5.3.1",
     "@fontsource-variable/sora": "^5.3.1",
+    "botid": "^1.5.16",
     "nodemailer": "^10.6.7",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

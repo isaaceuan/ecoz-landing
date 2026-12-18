@@ -55,6 +55,11 @@ export default function Contact() {
         body: JSON.stringify({ ...form, website: e.currentTarget.elements.website.value }),
         signal: AbortSignal.timeout(20000),
       })
+      if (response.status === 403 || response.status === 503) {
+        setStatus('idle')
+        setError('No pudimos verificar el envío. Sus datos siguen aquí. Intente de nuevo o cambie a WhatsApp.')
+        return
+      }
       if (response.status === 429 || response.status === 409) {
         setStatus('idle')
         setError(response.status === 429 ? 'Espere un minuto antes de volver a intentar.' : 'Ya hubo un intento con estos datos. Espere un minuto antes de repetirlo.')
