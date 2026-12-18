@@ -3,7 +3,7 @@ export const CONTACT = {
     { label: '999 529 5925', tel: '+529995295925', wa: '529995295925' },
     { label: '999 128 9567', tel: '+529991289567', wa: '529991289567' },
   ],
-  email: 'ecoz_adm@outlook.com',
+  email: 'ventas@ecozindustrial.com',
   city: 'Mérida, Yucatán',
 }
 

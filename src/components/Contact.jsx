@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Icon from './Icon'
 import { CATEGORIES } from '../data/catalog'
 import { CONTACT, waLink } from '../lib/contact'
@@ -6,28 +6,70 @@ import { CONTACT, waLink } from '../lib/contact'
 const field =
   'h-12 w-full rounded-lg border border-white/10 bg-white/5 px-4 text-base text-white outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:bg-white/[0.07] focus:ring-4 focus:ring-brand-500/20'
 
+const formId = import.meta.env.VITE_FORMSPREE_FORM_ID ?? 'xbgyazyp'
+const emptyForm = { nombre: '', empresa: '', email: '', telefono: '', categoria: '', mensaje: '' }
+
 export default function Contact() {
-  const [form, setForm] = useState({ nombre: '', empresa: '', categoria: '', mensaje: '' })
+  const [form, setForm] = useState(emptyForm)
+  const [whatsapp, setWhatsapp] = useState(false)
+  const [status, setStatus] = useState('idle')
+  const sending = useRef(false)
+  const busy = status === 'sending'
+  const sent = status === 'sent'
   const [error, setError] = useState('')
-  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
+  const set = (k) => (e) => {
+    setError('')
+    setStatus('idle')
+    setForm({ ...form, [k]: e.target.value })
+  }
 
   const buildMessage = () =>
     [
       `Hola ECOZ, soy ${form.nombre.trim()}${form.empresa.trim() ? ` de ${form.empresa.trim()}` : ''}.`,
+      form.email && `Correo: ${form.email.trim()}`,
+      form.telefono.trim() && `Teléfono: ${form.telefono.trim()}`,
       form.categoria && `Categoría: ${form.categoria}.`,
       `Requerimiento: ${form.mensaje.trim()}`,
     ]
       .filter(Boolean)
       .join('\n')
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault()
+    if (sending.current || sent || status === 'draft') return
     if (!form.nombre.trim() || !form.mensaje.trim()) {
       setError('Escriba su nombre y el detalle de su requerimiento.')
       return
     }
     setError('')
-    window.open(waLink(buildMessage()), '_blank', 'noopener,noreferrer')
+    if (whatsapp) {
+      window.open(waLink(buildMessage()), '_blank', 'noopener,noreferrer')
+      return
+    }
+    if (!formId) {
+      window.location.href = `mailto:${CONTACT.email}?subject=Solicitud%20de%20cotizaci%C3%B3n&body=${encodeURIComponent(buildMessage())}`
+      setStatus('draft')
+      return
+    }
+
+    sending.current = true
+    setStatus('sending')
+    try {
+      const response = await fetch(`https://formspree.io/f/${formId}`, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+        signal: AbortSignal.timeout(20000),
+      })
+      if (!response.ok) throw new Error('Form submission failed')
+      setStatus('sent')
+      setForm(emptyForm)
+    } catch {
+      setStatus('idle')
+      setError('No pudimos confirmar el envío. Puede volver a intentarlo o cambiar a WhatsApp.')
+    } finally {
+      sending.current = false
+    }
   }
 
   return (
@@ -81,18 +123,27 @@ export default function Contact() {
 
         <form
           onSubmit={onSubmit}
-          noValidate
-          className="rounded-3xl border border-white/10 bg-ink-950/60 p-6 shadow-2xl shadow-black/30 backdrop-blur sm:p-9"
+          className="min-w-0 rounded-3xl border border-white/10 bg-ink-950/60 p-4 shadow-2xl shadow-black/30 backdrop-blur sm:p-9"
         >
           <h3 className="text-xl font-semibold text-white">Solicitar cotización</h3>
-          <p className="mt-1 text-sm text-slate-300">Su mensaje se abrirá en WhatsApp listo para enviar.</p>
+          <p className="mt-1 text-sm text-slate-300" aria-live="polite">
+            {whatsapp ? 'Revise el mensaje en WhatsApp y pulse Enviar.' :
+              formId ? 'Recibiremos su solicitud por correo y responderemos a la dirección indicada.' :
+                'Se abrirá su aplicación de correo. Revise el mensaje y pulse Enviar.'}
+          </p>
 
-          <div className="mt-7 grid gap-4 sm:grid-cols-2">
+          <fieldset disabled={busy} className="mt-7 grid min-w-0 gap-4 sm:grid-cols-2">
             <Field label="Nombre" id="nombre">
               <input id="nombre" autoComplete="name" value={form.nombre} onChange={set('nombre')} className={field} placeholder="Su nombre" required />
             </Field>
             <Field label="Empresa" id="empresa" optional>
               <input id="empresa" autoComplete="organization" value={form.empresa} onChange={set('empresa')} className={field} placeholder="Nombre de la empresa" />
+            </Field>
+            <Field label="Correo electrónico" id="email" optional={whatsapp}>
+              <input id="email" type="email" autoComplete="email" value={form.email} onChange={set('email')} className={field} placeholder="nombre@empresa.com" required={!whatsapp} />
+            </Field>
+            <Field label="Teléfono" id="telefono" optional>
+              <input id="telefono" type="tel" autoComplete="tel" value={form.telefono} onChange={set('telefono')} className={field} placeholder="999 123 4567" />
             </Field>
             <Field label="Categoría" id="categoria" optional className="sm:col-span-2">
               <select id="categoria" value={form.categoria} onChange={set('categoria')} className={`${field} appearance-none`}>
@@ -113,17 +164,39 @@ export default function Contact() {
                 required
               />
             </Field>
-          </div>
+          </fieldset>
 
           {error && <p role="alert" className="mt-4 text-sm font-normal text-volt-400">{error}</p>}
 
-          <button
-            type="submit"
-            className="mt-6 inline-flex h-13 w-full items-center justify-center gap-2 rounded-lg bg-brand-600 py-3.5 font-semibold text-white transition hover:bg-brand-700"
-          >
-            <Icon name="whatsapp" className="text-xl" />
-            Enviar por WhatsApp
-          </button>
+          <div className="mt-6 flex gap-2">
+            <button
+              type="submit"
+              disabled={busy || sent || status === 'draft'}
+              className={`inline-flex min-h-13 flex-1 items-center justify-center gap-2 rounded-lg px-2 py-3 text-sm font-semibold text-white transition disabled:cursor-default disabled:opacity-70 sm:text-base ${whatsapp ? 'bg-emerald-700 hover:bg-emerald-800' : 'bg-brand-600 hover:bg-brand-700'}`}
+            >
+              <Icon name={busy ? 'spinner' : sent ? 'check' : whatsapp ? 'whatsapp' : 'envelope'} className={`text-xl ${busy ? 'motion-safe:animate-spin' : ''}`} />
+              {busy ? 'Enviando…' : sent ? 'Solicitud enviada' : status === 'draft' ? 'Borrador preparado' : whatsapp ? 'Enviar por WhatsApp' : 'Enviar por correo'}
+            </button>
+            <button
+              type="button"
+              disabled={busy}
+              title={whatsapp ? 'Cambiar a correo' : 'Cambiar a WhatsApp'}
+              aria-label={whatsapp ? 'Cambiar a correo' : 'Cambiar a WhatsApp'}
+              onClick={() => {
+                setWhatsapp(!whatsapp)
+                setError('')
+                setStatus('idle')
+              }}
+              className="inline-flex w-16 items-center justify-center gap-1 rounded-lg border border-white/20 bg-white/5 transition hover:bg-white/15 disabled:opacity-50"
+            >
+              <Icon name="exchange-alt" className="text-xs text-slate-300" />
+              <Icon name={whatsapp ? 'envelope' : 'whatsapp'} className={whatsapp ? 'text-lg text-brand-300' : 'text-xl text-[#25D366]'} />
+            </button>
+          </div>
+          <div role="status" className="text-sm text-slate-200">
+            {sent && <p className="mt-3">Gracias. Recibimos su solicitud de cotización.</p>}
+            {status === 'draft' && <p className="mt-3">Complete el envío en su aplicación de correo. Si no se abrió, <button type="button" className="underline" onClick={() => setStatus('idle')}>vuelva a intentarlo</button> o escriba a {CONTACT.email}.</p>}
+          </div>
           <p className="mt-3 text-center text-xs text-slate-400">
             Disponibilidad, fabricación, normas y entrega conforme a cotización.
           </p>
