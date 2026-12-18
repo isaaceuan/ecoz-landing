@@ -22,7 +22,7 @@ export default function ProductShowcase({ category, onCategoryChange }) {
     <section id="productos" className="section-top pb-20 sm:pb-28">
       <div className="container-x">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
+          <div className="max-w-2xl max-md:mx-auto">
             <p className="font-display text-base font-semibold text-brand-600">Catálogo 2026</p>
             <h2 className="mt-2 text-section font-bold leading-[1.05]">Productos destacados</h2>
             <p className="mt-4 text-lg text-slate-600">

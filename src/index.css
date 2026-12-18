@@ -44,6 +44,7 @@
   body { @apply bg-white font-sans font-normal text-slate-700 antialiased; overflow-x: clip; }
   h1, h2, h3 { @apply font-display text-balance text-ink-900; }
   h1, h2 { letter-spacing: -0.035em; }
+  main :is(h1, h2, p:has(+ h2)) { @apply max-md:text-center; }
   :focus-visible { @apply outline-2 outline-offset-2 outline-brand-400; }
 }
 

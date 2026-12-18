@@ -69,21 +69,21 @@ export default function Hero() {
 
       <div className="container-x pointer-events-none relative z-10 flex min-h-[95svh] flex-col justify-center pt-28 pb-8 sm:pt-32 sm:pb-12 lg:pt-36">
         <div className="max-w-[52rem] animate-fade-up">
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-sm font-normal text-slate-200">
+          <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-sm font-normal text-slate-200 max-md:mx-auto max-md:flex max-md:w-fit max-md:text-center">
             <span className="size-1.5 rounded-full bg-brand-300" />
             Mérida, Yucatán · Envíos a todo México
           </p>
 
           <h1 className="mt-6 text-[clamp(1.875rem,8.5vw,3.75rem)] font-bold leading-[1.06] text-white lg:text-[clamp(2.75rem,4.75vw,3.75rem)]">
-            Material eléctrico y automatización para la{' '}
+            Automatización, control y Material eléctrico, para la{' '}
             <span className="text-brand-300">
               industria que no se detiene
             </span>
           </h1>
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-100 sm:text-lg">
-            Protección, conductores, canalización, transformación, control e instrumentación de las
-            marcas líderes. Atención directa para plantas industriales, integradores y áreas de mantenimiento.
+            Suministro industrial, variadores de frecuencia, PLC, HMI’s, motores, sensores, instrumentación, canalización,
+            protección eléctrica y mucho más.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row [&>a]:pointer-events-auto">
@@ -110,7 +110,7 @@ export default function Hero() {
         <div className="mt-8 flex flex-col gap-5 border-t border-white/25 pt-5 md:flex-row md:items-end md:justify-between lg:mt-12">
           <dl className="grid w-full max-w-md grid-cols-3 gap-3">
             {[
-              { icon: 'check-circle', value: `${BRANDS.length - 2}+`, label: 'Marcas' },
+              { icon: 'check-circle', value: BRANDS.length, label: 'Marcas' },
               { icon: 'layer-group', value: CATEGORIES.length, label: 'Categorías' },
               { icon: 'truck', value: 'MX', label: 'Envíos' },
             ].map(({ icon, value, label }) => (

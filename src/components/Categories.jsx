@@ -10,7 +10,7 @@ export default function Categories({ onSelect }) {
         <div className="mx-auto max-w-3xl text-center">
           <p className="font-display text-base font-semibold text-brand-600">Un solo proveedor</p>
           <h2 className="mt-2 text-section font-bold leading-[1.05]">
-            Todo lo que su instalación necesita, de la acometida al sensor
+            Todo para sus proyectos de automatización e instalaciones eléctricas.
           </h2>
           <p className="mt-4 text-lg text-balance text-slate-600">
             Integramos requerimientos de equipos, materiales y refacciones en una sola cotización.
