@@ -61,7 +61,7 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; @apply scroll-pt-16 sm:scroll-pt-20; }
+  html { scroll-behavior: smooth; @apply scroll-pt-17 sm:scroll-pt-20; }
   body { @apply bg-white font-sans font-normal text-slate-700 antialiased; overflow-x: clip; }
   button:enabled, a[href], select:enabled, input[type="submit"]:enabled { cursor: pointer; }
   h1, h2, h3 { @apply font-display text-balance text-ink-900; }

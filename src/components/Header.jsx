@@ -40,7 +40,7 @@ export default function Header() {
         scrolled ? 'border-b border-white/10 bg-ink-950/90 backdrop-blur-md' : 'bg-transparent'
       }`}
     >
-      <div className="container-x flex h-14 items-center justify-between gap-6 sm:h-[72px]">
+      <div className="container-x flex h-15 items-center justify-between gap-6 sm:h-[72px]">
         <a href="#inicio" className="shrink-0" aria-label="ECOZ Industrial, ir al inicio">
           <img src={logo} alt="ECOZ Industrial" width="136" height="48" className="h-8 w-auto sm:h-11" />
         </a>
@@ -108,7 +108,7 @@ export default function Header() {
           if (event.clientX < event.currentTarget.getBoundingClientRect().left) menu.current.close()
         }}
       >
-        <div className="flex h-14 items-center justify-between px-5 sm:h-[72px]">
+        <div className="flex h-15 items-center justify-between px-5 sm:h-[72px]">
           <span className="font-display text-lg font-semibold">Menú</span>
           <button
             type="button"
