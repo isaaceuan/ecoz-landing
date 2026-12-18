@@ -155,7 +155,7 @@ export default function CartDrawer({ dialog, items, storageError, onQuantity, on
                     <button type="button" className="font-semibold text-red-700" onClick={() => { onClear(); setConfirmClear(false) }}>Sí, vaciar</button>
                   </div>
                 ) : (
-                  <button type="button" className="text-slate-600 hover:text-red-700" onClick={() => setConfirmClear(true)}>Vaciar carrito</button>
+                  <button type="button" className="font-semibold text-slate-600 hover:text-red-700" onClick={() => setConfirmClear(true)}>Vaciar carrito</button>
                 )}
               </div>
               <ul className="divide-y divide-slate-200">

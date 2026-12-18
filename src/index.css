@@ -63,6 +63,7 @@
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   body { @apply bg-white font-sans font-normal text-slate-700 antialiased; overflow-x: clip; }
+  button:enabled, a[href], select:enabled, input[type="submit"]:enabled { cursor: pointer; }
   h1, h2, h3 { @apply font-display text-balance text-ink-900; }
   h1, h2 { letter-spacing: -0.035em; }
   main :is(h1, h2, p:has(+ h2)) { @apply max-md:text-center; }
