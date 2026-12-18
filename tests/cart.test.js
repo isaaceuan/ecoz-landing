@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { quoteMessage, readCart, setQuantity } from '../src/lib/cart.js'
+import { cartSnapshot, quoteMessage, readCart, setQuantity } from '../src/lib/cart.js'
 import { CONTACT, waLink } from '../src/lib/contact.js'
 
 const products = [
@@ -10,9 +10,27 @@ const products = [
 
 test('ignora datos dañados, productos retirados y cantidades inválidas', () => {
   for (const raw of [null, '{', '[]', 'null', '{"a":-1,"b":0}', '{"a":1.5,"b":"3"}']) {
-    assert.deepEqual(readCart(raw, products), {})
+    assert.equal(readCart(raw, products), null)
   }
-  assert.deepEqual(readCart('{"a":2,"retirado":4}', products), { a: 2 })
+  assert.deepEqual(readCart('{"a":2,"retirado":4}', products).cart, { a: 2 })
+})
+
+test('vence el carrito completo exactamente a las 24 horas sin renovar al leer', () => {
+  const saved = JSON.stringify(cartSnapshot({ a: 2, b: 3 }, 0))
+  const restored = readCart(saved, products, 86_399_999)
+  assert.deepEqual(restored, { cart: { a: 2, b: 3 }, expiresAt: 86_400_000 })
+  assert.equal(readCart(JSON.stringify(restored), products, 86_400_000), null)
+  assert.equal(readCart(saved, products, 90_000_000), null)
+})
+
+test('migra carritos anteriores y renueva el plazo al cambiar una cantidad', () => {
+  const legacy = readCart('{"a":1}', products, 100)
+  assert.equal(legacy.expiresAt, 86_400_100)
+  assert.equal(setQuantity(legacy.cart, 'a', 1), legacy.cart)
+  const changed = cartSnapshot(setQuantity(legacy.cart, 'a', 2), 500)
+  assert.equal(changed.expiresAt, 86_400_500)
+  assert.equal(cartSnapshot(setQuantity(changed.cart, 'a', 0)), null)
+  assert.equal(readCart('{"cart":{"a":1},"expiresAt":"mal"}', products), null)
 })
 
 test('actualiza y elimina cantidades sin alterar los demás productos', () => {
